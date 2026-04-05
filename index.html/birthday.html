@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday Moin bhai</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+color:white;
+background:black;
+}
+
+/* Stars background */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+animation:moveStars 60s linear infinite;
+opacity:0.6;
+}
+
+@keyframes moveStars{
+from{background-position:0 0;}
+to{background-position:1000px 1000px;}
+}
+
+.container{
+position:relative;
+z-index:2;
+margin-top:60px;
+}
+
+h1{
+font-size:50px;
+text-shadow:0 0 20px #00c3ff;
+}
+
+/* Slideshow */
+
+.slideshow{
+width:260px;
+height:420px;
+margin:auto;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 0 25px #00c3ff;
+}
+
+.slideshow img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:none;
+}
+
+button{
+padding:15px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#00c3ff,#0072ff);
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+#message{
+font-size:22px;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday Moin bhai 🎉</h1>
+
+<div class="slideshow">
+
+<img src="moin1.jpg" class="slide">
+<img src="moin2.jpg" class="slide">
+<img src="moin3.jpg" class="slide">
+<img src="moin4.jpg" class="slide">
+
+</div>
+
+<br>
+
+<button onclick="playMusic()">Play Song 🎵</button>
+
+<p id="message"></p>
+
+<p> Tumhara bhai Arshil Khan ke tarf se  ❤️</p>
+
+</div>
+
+<audio id="song">
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* slideshow */
+
+let slideIndex=0
+
+function showSlides(){
+
+let slides=document.getElementsByClassName("slide")
+
+for(let i=0;i<slides.length;i++){
+slides[i].style.display="none"
+}
+
+slideIndex++
+
+if(slideIndex>slides.length){
+slideIndex=1
+}
+
+slides[slideIndex-1].style.display="block"
+
+setTimeout(showSlides,2500)
+
+}
+
+showSlides()
+
+/* music */
+
+function playMusic(){
+document.getElementById("song").play()
+}
+
+/* typing message */
+
+let text="Happy Birthday Moin Bhai 🎂 — May Allah bless you with happiness, strong imaan, good health and endless success. Ameen.” 🤲✨"
+
+let i=0
+
+function typeEffect(){
+if(i<text.length){
+document.getElementById("message").innerHTML+=text.charAt(i)
+i++
+setTimeout(typeEffect,40)
+}
+}
+
+typeEffect()
+
+</script>
+
+</body>
+</html>
